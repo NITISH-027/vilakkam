@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ta" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vilakkam</title>
+<meta name="description" content="A Hindi lecture, explained in the language you think in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Noto+Sans+Tamil:wght@300;400;500&family=Noto+Sans+Devanagari:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wall" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#" data-go="library">Vilakkam</a>
+  <span class="crumb" id="crumb">Kirchhoff's Voltage Law</span>
+  <button class="lang" id="langBtn" type="button">தமிழ்</button>
+</header>
+
+<main id="stage">
+
+  <!-- ============ DOOR ============ -->
+  <section class="screen is-on" id="s-door" aria-label="Bring a lecture">
+    <div class="door-lamp" aria-hidden="true"><img src="assets/lean.jpg" alt=""></div>
+    <div class="door-body">
+      <p class="eyebrow">A Hindi lecture, in the language you think in</p>
+      <h1>Which lecture?</h1>
+      <button class="drop" id="dropBtn" type="button">
+        <span class="drop-t">Drop the lecture here</span>
+        <span class="drop-s">audio or video, up to 30 seconds</span>
+      </button>
+      <button class="ghost" id="sampleBtn" type="button">Use the sample · 21s Hindi lecture</button>
+      <ul class="langs" id="langRow">
+        <li><button class="is-on" data-lang="ta" type="button">தமிழ்</button></li>
+        <li><button data-lang="ml" type="button">മലയാളം</button></li>
+        <li><button data-lang="te" type="button">తెలుగు</button></li>
+        <li><button data-lang="kn" type="button">ಕನ್ನಡ</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ HEARING ============ -->
+  <section class="screen" id="s-hearing" aria-label="Listening">
+    <div class="hear-wrap">
+      <p class="eyebrow">Hearing it</p>
+      <div class="hear" id="hear"></div>
+      <p class="hear-note" id="hearNote">Hindi detected. Technical terms locked in English.</p>
+    </div>
+  </section>
+
+  <!-- ============ TEACHING ============ -->
+  <section class="screen" id="s-teaching" aria-label="The explanation">
+    <div class="teach">
+      <aside class="rail" aria-hidden="true">
+        <div class="lamp" id="lamp">
+          <div class="halo"></div>
+          <div class="flame" id="flame"></div>
+          <div class="stem"></div>
+        </div>
+      </aside>
+      <div class="col" id="col">
+        <div class="pool" id="pool" aria-hidden="true"></div>
+        <div class="lines" id="lines"></div>
+      </div>
+    </div>
+    <div class="teach-foot">
+      <button class="doubt-btn" id="doubtBtn" type="button">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="label">Hold to ask a doubt</span>
+      </button>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE ============ -->
+  <section class="screen" id="s-page" aria-label="The page">
+    <div class="page-bowl" aria-hidden="true"><img src="assets/lamp-bowl.webp" alt=""></div>
+    <div class="page-body">
+      <p class="eyebrow">The page</p>
+      <h2>Kirchhoff's Voltage Law</h2>
+      <div class="page-grid">
+        <div>
+          <p class="p-label">What it says</p>
+          <p class="p-body">எந்த ஒரு closed loop உள்ளயும் எல்லா voltage drops ஓட algebraic sum zero ஆக இருக்கும்.</p>
+          <p class="p-label">The equation</p>
+          <p class="eq">V &minus; V<sub>1</sub> &minus; V<sub>2</sub> = 0</p>
+          <svg class="kolam" viewBox="0 0 220 120" aria-label="The loop, drawn as one line">
+            <path d="M20 100 L20 30 L110 12 L200 30 L200 100 Z" />
+            <circle cx="20" cy="100" r="3"/><circle cx="110" cy="12" r="3"/><circle cx="200" cy="100" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <p class="p-label">Terms</p>
+          <ul class="terms" id="terms"></ul>
+          <p class="p-label">Your doubts</p>
+          <ul class="notes" id="notes"><li class="muted">None yet. Interrupt any time during the lesson.</li></ul>
+        </div>
+      </div>
+      <div class="page-actions">
+        <button class="ghost" id="againBtn" type="button">Hear it again</button>
+        <button class="ghost" id="exportBtn" type="button">Export the page</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIBRARY ============ -->
+  <section class="screen" id="s-library" aria-label="Your lectures">
+    <div class="lib-body">
+      <div class="lib-art" aria-hidden="true"></div>
+      <p class="eyebrow">Your lectures</p>
+      <ul class="lib" id="lib"></ul>
+      <button class="ghost" id="backBtn" type="button">Bring a new lecture</button>
+    </div>
+  </section>
+
+</main>
+
+<template id="tpl-line"><p class="line"></p></template>
+
+<script src="app.js"></script>
+</body>
+</html>
