@@ -32,6 +32,7 @@
   // ---- real data layer -------------------------------------------------
   var API = window.VILAKKAM_API || 'http://127.0.0.1:8000';
   var DATA = null;
+  var TRANSCRIPT = null;
   var LANG = 'ta';
   var SAMPLE = LINES.slice();
 
@@ -82,6 +83,7 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (json) {
         DATA = json;
+        TRANSCRIPT = json.transcript || null;
         if (!useLanguage(LANG) && json.languages) { LANG = Object.keys(json.languages)[0]; useLanguage(LANG); }
         setStatus('Ready · ' + Math.round(json.duration) + 's · ' + Object.keys(json.languages).join(' '));
         startHearing();
@@ -129,7 +131,8 @@
     var box = $('#hear');
     box.innerHTML = '';
     var words = [];
-    HINDI.forEach(function (line) {
+    var source = TRANSCRIPT ? TRANSCRIPT.split(/(?<=[.?!।])\s+/) : HINDI;
+    source.forEach(function (line) {
       line.split(/\s+/).forEach(function (w) {
         var s = document.createElement('span');
         s.className = 'w';
@@ -196,7 +199,10 @@
     queue.i++;
     if (queue.i >= LINES.length) return finish();
     queue.t = 0;
-    queue.dur = Math.max(1800, textOf(queue.i).length * 62) / speed;
+    var timed = DATA && DATA.languages && DATA.languages[LANG] && DATA.languages[LANG][queue.i];
+    queue.dur = (timed
+      ? Math.max(1500, (timed.end - timed.start) * 1000)
+      : Math.max(1800, textOf(queue.i).length * 62)) / speed;
 
     var lines = $$('.line');
     lines.forEach(function (el, i) {
